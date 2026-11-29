@@ -1,0 +1,91 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 14,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "windows",
+            "displayName": "build for windows, please config the vcpkg dir in user preset files",
+            "binaryDir": "${sourceDir}/build/windows",
+            "toolset": "v143",
+            "architecture": "x64",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": ""
+            }
+        },
+        {
+            "name": "linux",
+            "displayName": "build for linux, please config the vcpkg dir in user preset files",
+            "binaryDir": "${sourceDir}/build/linux",
+            "generator": "Ninja Multi-Config",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "",
+                "BUILD_SHARED_LIBS": "ON"
+            }
+        },
+        {
+            "name": "android",
+            "displayName": "build for android, please config the vcpkg dir and android sdk dir in user preset files",
+            "binaryDir": "${sourceDir}/build/android",
+            "generator": "Ninja Multi-Config",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "",
+                "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "",
+                "BUILD_SHARED_LIBS": "ON",
+                "VCPKG_TARGET_TRIPLET": "arm64-android",
+                "ANDROID_ABI": "arm64-v8a",
+                "ANDROID_PLATFORM": "android-28"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "windows_debug",
+            "configurePreset": "windows",
+            "configuration": "Debug"
+        },
+        {
+            "name": "windows_release",
+            "configurePreset": "windows",
+            "configuration": "Release"
+        },
+        {
+            "name": "windows_relwithdebinfo",
+            "configurePreset": "windows",
+            "configuration": "RelWithDebInfo"
+        },
+        {
+            "name": "linux_debug",
+            "configurePreset": "linux",
+            "configuration": "Debug"
+        },
+        {
+            "name": "linux_release",
+            "configurePreset": "linux",
+            "configuration": "Release"
+        },
+        {
+            "name": "linux_relwithdebinfo",
+            "configurePreset": "linux",
+            "configuration": "RelWithDebInfo"
+        },
+        {
+            "name": "android_debug",
+            "configurePreset": "android",
+            "configuration": "Debug"
+        },
+        {
+            "name": "android_release",
+            "configurePreset": "android",
+            "configuration": "Release"
+        },
+        {
+            "name": "android_relwithdebinfo",
+            "configurePreset": "android",
+            "configuration": "RelWithDebInfo"
+        }
+    ]
+}
