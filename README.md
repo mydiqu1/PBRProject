@@ -1,5 +1,1 @@
-BreakoutGame
-PROJECT_OUTPUT_DIR
-PROJECT_HEADER_DIR
-BreakoutGame
-
+A PBR project using OpenGL
